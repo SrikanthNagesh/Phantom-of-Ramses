@@ -2,12 +2,12 @@ module format4ramses
   use commons4ramses
   use deviates_module
   implicit none
-  integer :: com_mode,sort_mode,skip_mode
+  integer :: com_mode,dcen_mode,sort_mode,skip_mode,skip_static,boxcen_mode
   integer :: np1,np2,ncalls_splitpops
-  real(kind=8) :: mp1,mp2,mstar
-  real(kind=8),dimension(6) :: com_rv
-  integer,parameter :: npmax=5001000
-  logical :: com_correction_firstrun=.true.
+  real(kind=8) :: mp1,mp2,mstar,mstatic,dcfrac
+  real(kind=8),dimension(6) :: com_rv,dcen_rv
+  integer,parameter :: npmax=4001000
+  logical :: com_correction_firstrun=.true.,dcen_correction_firstrun=.true.
   real(kind=8) :: com_cpu0,com_cpu1
 
 contains
@@ -25,10 +25,12 @@ contains
     else
        read(iu,*)
     endif
-    do i=1,7
+    do i=1,6
        read(iu,*)
     enddo
+    read(iu,'(a15,e21.15)') chdum,boxlength
     read(iu,'(a15,e21.15)') chdum,tsu
+    if (boxlen_in>0.d0) boxlength=boxlen_in!switch for optional manual setting
     do i=1,6
        read(iu,*)
     enddo
@@ -40,18 +42,22 @@ contains
     return
   end subroutine read_ramses_info
 
-  subroutine read_ramses_part(fileid,nthreads,nptot,all_part,id_part)
+  subroutine read_ramses_part(fileid,nthreads,nplive,all_part,id_part)
     character(len=200) :: fileid,infile
     character(len=5) :: nchar
     integer :: i,j,iu,ithread,nthreads,ndata,ndim,idum,npart,ierr
-    integer :: nptot
-    real(kind=8) :: ddum
+    integer :: nplive,npfull,islive
+    real(kind=8) :: m,ddum
+    real(kind=8),dimension(3) :: v
     real(kind=8),dimension(11,npmax) :: all_part
-!    real(kind=8),dimension(3,npmax) :: all_acc
+    real(kind=8),allocatable,dimension(:,:) :: all_rdata
+    integer,allocatable,dimension(:) :: all_idata
     integer,dimension(npmax) :: id_part
     real(kind=8),allocatable,dimension(:)::xdp
     integer,allocatable,dimension(:)::idp,ill
-    nptot=0
+    logical :: file_exists
+    npfull=0!all particles
+    nplive=0!live particles
     do ithread=1,nthreads
        iu=10+ithread
        write(nchar,'(i5.5)') ithread
@@ -77,6 +83,8 @@ contains
        allocate(xdp(1:npart))
        allocate(idp(1:npart))
        allocate(ill(1:npart))
+       allocate(all_rdata(11,1:npart))
+       allocate(all_idata(1:npart))
 !       ndata=0
 !       do i=1,npart
 !          read(iu,end=7) ddum
@@ -90,17 +98,17 @@ contains
        do j=1,ndim
           read(iu) xdp
           do i=1,npart
-!             read(iu) all_part(j,i+nptot)
-             all_part(j,i+nptot)=xdp(i)*scalr
-!             print *,'j,i =',j,i,all_part(j,i+nptot)
+!             read(iu) all_rdata(j,i)
+             all_rdata(j,i)=xdp(i)*scalr
+!             print *,'j,i =',j,i,all_indata(j,i)
           enddo
        enddo
 ! velocities
        do j=1,ndim
           read(iu) xdp
           do i=1,npart
-!             read(iu) all_part(j+3,i+nptot)
-             all_part(j+3,i+nptot)=xdp(i)*scalv
+!             read(iu) all_rdata(j+3,i)
+             all_rdata(j+3,i)=xdp(i)*scalv
           enddo
        enddo
 !       print *,'scalv =',scalv
@@ -109,21 +117,21 @@ contains
           do j=1,ndim
              read(iu) xdp
              do i=1,npart
-                all_part(j+7,i+nptot)=xdp(i)*scalacc
+                all_rdata(j+7,i)=xdp(i)*scalacc
              enddo
           enddo
        endif
 ! mass
        read(iu) xdp
        do i=1,npart
-!          read(iu) all_part(7,i+nptot)
-          all_part(7,i+nptot)=xdp(i)*scalm
+!          read(iu) all_rdata(7,i)
+          all_rdata(7,i)=xdp(i)*scalm
        enddo
 ! ID
        read(iu) idp
        do i=1,npart
-!          read(iu) id_part(i+nptot)
-          id_part(i+nptot)=idp(i)
+!          read(iu) id_part(i)
+          all_idata(i)=idp(i)
        enddo
        if (usetp) then
 ! timestamp (birth epoch) !UNDER CONSTRUCTION!
@@ -131,9 +139,9 @@ contains
           read(iu,end=7,err=8) xdp
           do i=1,npart
              if (xdp(i)>0.d0) then
-                all_part(11,i+nptot)=xdp(i)*scaltp
+                all_rdata(11,i)=xdp(i)*scaltp
              else
-                all_part(11,i+nptot)=-1.d15!older than the universe is safe
+                all_rdata(11,i)=-1.d15!older than the universe is safe
              endif
 !                if (xdp(i)>0.d0) print *,'**** tp>0. ****'
           enddo
@@ -144,15 +152,32 @@ contains
        goto 9
 8      print *,'File read error -->close'
 9      close(iu)
-       nptot=nptot+npart
-       print *,'Read thread No.',ithread,'; particle number so far:',nptot, ' (added ',npart,')'
+       npfull=npfull+npart
+       print *,'Read thread No.',ithread,'; particle number so far:',npfull, ' (added ',npart,')'
+       do i=1,npart
+          v(1:3)=all_rdata(4:6,i)
+          m=all_rdata(7,i)
+          call detect_staticparts(v,m,islive)
+          if (islive==0) cycle
+          nplive=nplive+1
+          all_part(1:11,nplive)=all_rdata(1:11,i)
+          id_part(nplive)=all_idata(i)
+       enddo
+       !print *,'++++++++++++++++++ nplive = ',nplive
        deallocate(xdp)
        deallocate(idp)
        deallocate(ill)
+       deallocate(all_rdata)
+       deallocate(all_idata)
     enddo
+    if (nplive==0) then
+       print *,'Something has gone wrong -- no live particles found.'
+       print *,'Maybe increase static mass threshold?'
+       stop
+    endif
   end subroutine read_ramses_part
 
-  subroutine write_ramses_part(outfile,gpauxfile,nptot,all_part,id_part)
+  subroutine write_ramses_part(outfile,gpauxfile,nptot,all_part,id_part,all_live)
     character(len=200) :: outfile,gpauxfile
     character(len=5) :: nchar
     integer :: i,j,ii,ndim,idum
@@ -161,8 +186,7 @@ contains
     real(kind=8),dimension(11,npmax) :: all_part
 !    real(kind=8),dimension(3,npmax) :: all_acc
     real(kind=8) :: ddum,vdum(3)
-    integer,dimension(npmax) :: id_part
-!    logical :: write_output=.true.
+    integer,dimension(npmax) :: id_part,all_live
     call com_correction(nptot,all_part)
     call rotate_ramses_part(nptot,all_part)
     if (sort_mode==1) then
@@ -181,6 +205,7 @@ contains
        else
           ii=i
        endif
+       !if (skip_static>=1.and.all_live(ii)==0) cycle
        if (status_part(ii)==0) then
           if (flgtrim==2) then
              ddum=boxlength-boxrim
@@ -189,6 +214,9 @@ contains
           else
              cycle
           endif
+       endif
+       if (boxcen_mode>=1) then
+          all_part(1:3,ii)=all_part(1:3,ii)-boxcenter(1:3)
        endif
        if (usetp) then
           write(90,1090) all_part(1:7,ii),id_part(ii),all_part(8:10,ii),all_part(11,ii),tnow_myr-all_part(11,ii)
@@ -208,6 +236,38 @@ contains
 1090 format(7(1x,e17.9),2x,i8,3(1x,e17.9),2(1x,e17.9))
   end subroutine write_ramses_part
 
+  subroutine detect_staticparts(v,m,islive)
+    implicit none
+    integer :: nptot,i,islive
+    real(kind=8),dimension(3) :: v
+    real(kind=8) :: vsq,m
+    vsq=v(1)**2+v(2)**2+v(3)**2
+    if (skip_static>0.and.((mstatic>0.d0.and.m>=mstatic).or.vsq==0.d0)) then
+       islive=0
+    else
+       islive=1
+    endif
+    return
+  end subroutine detect_staticparts
+  
+!  subroutine find_staticparts(nptot,all_part,all_live)
+!    implicit none
+!    integer :: nptot,i
+!    integer,dimension(npmax) :: all_live
+!    real(kind=8),dimension(11,npmax) :: all_part
+!    real(kind=8) :: vsq,m
+!    do i=1,nptot
+!       all_live(i)=1
+!       if (skip_static<=0) cycle
+!       m=all_part(7,i)
+!       vsq=all_part(4,i)**2+all_part(5,i)**2+all_part(6,i)**2
+!       if ((mstatic>0.d0.and.m>=mstatic).or.vsq==0.d0) then
+!          all_live(i)=0
+!       endif
+!    enddo
+!    return
+!  end subroutine find_staticparts
+  
   subroutine split_populations(nptot,all_part,id_part)
     !requires usetp to be true!
     implicit none
@@ -251,19 +311,35 @@ contains
 
   subroutine com_correction(nptot,all_part)
     integer :: nptot,i
+    !integer,dimension(npmax) :: all_live
     real(kind=8),dimension(11,npmax) :: all_part
-    if (com_mode==0) return
+    real(kind=8),dimension(3) :: posc
+    real(kind=8) :: mtot
+    !print *,'>>>>>>>>>>>>>>>> com_mode = ',com_mode,nptot
+    if (com_mode==0.and.dcen_mode==0) return
     if (com_correction_firstrun.or.com_mode>0) then
        com_rv=0.d0
+       mtot=0.d0
        do i=1,nptot
-          com_rv(1:6)=com_rv(1:6)+all_part(1:6,i)/nptot!assume equal masses here
+          !if (skip_static>=2.and.all_live(i)==0) cycle!skip staticparts
+          com_rv(1:6)=com_rv(1:6)+all_part(1:6,i)*all_part(7,i)!no longer assume equal masses here
+          mtot=mtot+all_part(7,i)
+!          print *,'mtot =',mtot
        enddo
+       com_rv(1:6)=com_rv(1:6)/mtot
        com_correction_firstrun=.false.
+    endif
+    if (dcen_mode>0) then
+       call dcen_correction(nptot,all_part,posc)
+       dcen_correction_firstrun=.false.
+       print '(a,3(1x,f16.8))','POSC(1:3)   =',posc(1:3)
     endif
     print '(a,3(1x,f16.8))','COM_RV(1:3) =',com_rv(1:3)
     print '(a,3(1x,f16.8))','COM_RV(4:6) =',com_rv(4:6)
     do i=1,nptot
-       if (abs(com_mode)==1.or.abs(com_mode)==3) then
+       if (dcen_mode>0) then
+          all_part(1:3,i)=all_part(1:3,i)-posc(1:3)
+       else if (abs(com_mode)==1.or.abs(com_mode)==3) then
           all_part(1:3,i)=all_part(1:3,i)-com_rv(1:3)
        endif
        if (abs(com_mode)==2.or.abs(com_mode)==3) then
@@ -272,14 +348,60 @@ contains
     enddo
     return
   end subroutine com_correction
+  
+  subroutine dcen_correction(nptot,all_part,posc)
+!EXPERIMENTAL!
+    integer :: i,ii,nptot
+    real(kind=8) :: mthres=1.d99!safely take all particle masses
+    real(kind=8),dimension(11,npmax) :: all_part
+    real(kind=8),dimension(nptot) :: om
+    real(kind=8),dimension(3,nptot) :: opos
+    real(kind=8),dimension(3) :: posc
+    real(kind=8),dimension(6) :: dcen_rv
+    real(kind=8) :: rdens,avdens
+!    n=nhi-nlo+1
+    do i=1,nptot
+       om(i)=all_part(7,i)
+       opos(1:3,i)=all_part(1:3,i)
+    enddo
+    !print '(a,i1,a)','Calculation of density center ',igroup,'...'
+    !print '(a,3(1x,i7))','nptot =',nptot
+!    print *,'opos =',opos(1:3,1)
+    call densitycenter(3,om,opos,nptot,dcfrac,mthres,posc,rdens,avdens,0)
+    return
+  end subroutine dcen_correction
 
   subroutine rotate_ramses_part(nptot,all_part)
     integer :: nptot,i
-    real(kind=8) :: ddum,eps=1.d-10
+    real(kind=8) :: ddum,eps=1.d-12
+    real(kind=8) :: x,y,z,r,theta,phi
     real(kind=8),dimension(11,npmax) :: all_part
     real(kind=8),dimension(3) :: p0,v0,p1,v1
     ddum=abs(a_rot)+abs(b_rot)+abs(c_rot)
-    if (ddum<eps) return!do nothing if angles are (almost) zero
+    if (ddum<eps.and.autorot_mode<=0) return!do nothing if angles are (almost) zero
+    if (autorot_mode>=1.and.autorot_mode<=4) then
+       if (abs(rot_period)>eps) then
+          phi=tnow_myr*2.d0*pi/rot_period
+          b_rot=0.d0
+          c_rot=0.d0
+       else
+          x=com_rv(1)
+          y=com_rv(2)
+          z=com_rv(3)
+          call ct2sph(x,y,z,r,theta,phi)
+          b_rot=-theta
+          c_rot=0.d0
+       endif
+       if (autorot_mode==1) then
+          a_rot=-phi
+       else if (autorot_mode==2) then
+          a_rot=-phi+pi
+       else if (autorot_mode==3) then
+          a_rot=-phi+0.5d0*pi
+       else if (autorot_mode==4) then
+          a_rot=-phi-0.5d0*pi
+       endif
+    endif
     do i=1,nptot
        p0(1:3)=all_part(1:3,i)
        v0(1:3)=all_part(4:6,i)
