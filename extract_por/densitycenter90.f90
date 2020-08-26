@@ -80,7 +80,7 @@ Subroutine densitycenter(NDIM,OM,OPOS,NMAX,FRAC,MTHRES,POSC,&
         WRITE(*,*) "Bad Dimension (must be 1...3)"
      ENDIF
      DENSITIES(I)=MNEIBS/VOL!=\rho_{nneibs}^{(I)} in Casertano & Hut's notation
-     IF ((nstat>0.AND.(i==nstat*int(i/MAX(nstat,1)).OR.i==nused)) THEN
+     IF (nstat>0.AND.(i==nstat*int(i/MAX(nstat,1)).OR.i==nused)) THEN
         !            write(*,*) "Did star No.",i,' of',nmax
         write(*,'(F6.2,A)') 100.*float(i)/nused,"% finished"
      ENDIF
