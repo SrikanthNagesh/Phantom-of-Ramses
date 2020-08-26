@@ -1,45 +1,35 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+## BONN Phantom of Ramses ## 
+BONNPoR is a bitbucket created by the Srikanth Togere Nagesh, under the supervision of Prof Pavel Kroupa, University of Bonn, Germany. This repository hosts all the software, algorithms and tools required
+to setup, run and analyse Phantom of Ramses simulation. There are mainly 4 folders :
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
+1) dice_particle  
+2) dice_gas   
+3) PoR_hydro  
+4) extract_por  
 
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
+## dice_particle ##
+DICE is developed by V. Perret and modified by Roy Truelove and Indranil Banik to accomodate Milgromian Dynamics (MOND).  
+"dice_particle" contains the mondified version of DICE software. Dice can be used to generate initial conditions for a disk galaxy, but this version of dice   
+only used for a particle-only run (N-Body run only). 
 
----
+## dice_gas ##
+"dice_gas" contains the mondified version of DICE software. Dice can be used to generate initial conditions for a disk galaxy, but this version of dice   
+used for a hydrodynamical run, which can handle gas component of a disk. 
 
-## Edit a file
 
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
+## PoR_hydro ##
+Phantom of Ramses (PoR) is developed by Fabian Lueghausen in 2015. It is a patch to the original RAMSES by R. Teyssier. 
+Phantom of RAMSES allows the user to run the RAMSES simulation with MOND. "PoR_hydro" contains the 2015 version of 
+RAMSES package, which is compatible with the PoR patch. This PoR is customized by Indranil Banik and Ingo Thies for specific 
+scientific goal. However, it can be used for a general purpose as well. 
 
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+## extract_por ##
+Extract_por is an data extraction tool developed by Ingo Thies. This tools is useful in extracting and analysing the PoR simulation outputs.
 
----
+## A manual/tutorial describing the process of setting up, running and analysing galaxy simulations using PoR will soon be published here.
 
-## Create a file
+## Cloning this repository 
+One can download the entire package by clicking on "clone" on the top right corner of this page. One can just copy the command to the terminal and extract package.
 
-Next, you’ll add a new file to this repository.
 
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
-
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
-
----
-
-## Clone a repository
-
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
-
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
-
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
+All the softwares and tools are tested and rated to work. For any doubts regarding this bitbucket, contact:- tnsrikanth1998@gmail.com
