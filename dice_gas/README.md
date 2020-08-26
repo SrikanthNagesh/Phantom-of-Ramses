@@ -48,6 +48,8 @@ The DICE package comes with the CMake cross-platform build system. So technicall
 cmake --version
 If your version is older than cmake 2.6, you will have to update your system to a more recent version of cmake. To generate the makefile, type:  
 
+
+rm -r build  
 cd dice_gas  
 mkdir build  
 cd build   
