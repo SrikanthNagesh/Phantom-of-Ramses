@@ -52,9 +52,9 @@ cd ..
 Compile & Install  
 You can checkout the latest version in the Git repository by typing:  
 
-git clone git@bitbucket.org:SrikanthTN/bonnpor.git  or    
+1)  git clone git@bitbucket.org:SrikanthTN/bonnpor.git      
 
-git clone https://SrikanthTN@bitbucket.org/SrikanthTN/bonnpor.git        
+2)  git clone https://SrikanthTN@bitbucket.org/SrikanthTN/bonnpor.git        
 
 Please then cut the disc subfolder in the init_conditions folder and paste it into your home directory. You may then delete the MOND folder if you wish.  
 
