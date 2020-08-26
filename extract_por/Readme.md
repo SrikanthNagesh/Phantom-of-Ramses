@@ -1,4 +1,4 @@
- **** EXTRACT AND ANALYSE RAMSES/POR DATA ****
+**** EXTRACT AND ANALYSE RAMSES/POR DATA ****
 
 Download instructions:
 git clone https://SrikanthTN@bitbucket.org/SrikanthTN/bonnpor.git
