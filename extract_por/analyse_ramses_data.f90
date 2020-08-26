@@ -6,17 +6,17 @@
 !    use commons4ramses, only : ndata,useacc,scalr,scalv,scalacc,scalm,scaltp,age_thres
     implicit none
     integer :: i,nfile,ifile,ofile,nptot,iloop,nloop=1,nskipped,&
-         analysis_mode,flg_compart,flg_image,edgemode,massbinmode,nskip_particles
+         dcom_mode,analysis_mode,flg_compart,flg_image,edgemode,massbinmode,nskip_particles
     integer :: update_mode,n1,n2,n3,nthreads,iucompart=55,iutimes=56,iulagrange=57,nstat,idum
     character(len=5) :: ncharin,ncharout,ncharx
     character(len=30) :: parfile
     character(len=200) :: fmain,fpath,fnametrunc,infofile,xfile,outfile,gpauxfile,&
          radialfile,rlagrangefile,imagefile
-    integer,parameter :: nmax=5001000
+    integer,parameter :: nmax=4001000
     real(kind=8) :: dt=1.d2,frac,adeg,bdeg,cdeg,rdum
     real(kind=8),dimension(11,nmax) :: all_part
-    integer,dimension(nmax) :: id_part
-    logical :: file_exists,prev_existed=.false.
+    integer,dimension(nmax) :: id_part,all_live
+    logical :: file_exists,prev_existed=.false.,ramses_file_exists,first_nexmsg=.true.
     call cpu_time(com_cpu0)
     CALL get_command_argument(1, parfile)
     IF (LEN_TRIM(parfile)==0) parfile='fmtramses.par'
@@ -25,22 +25,24 @@
     read(10,*) nfile
     read(10,*) nthreads
     read(10,*) update_mode
-    read(10,*) com_mode
+    read(10,*) dcom_mode,boxcen_mode
     read(10,*) sort_mode
     read(10,*) skip_mode
+    read(10,*) skip_static,mstatic
     read(10,*) scalr
     read(10,*) scalv
     read(10,*) scalm
     read(10,*) scalacc,scaltp
     read(10,*) existacc
     read(10,*) adeg,bdeg,cdeg
+    read(10,*) autorot_mode,rot_period
     read(10,*)
     read(10,*) analysis_mode,voldim
     read(10,*) flg_splitpops,ndm
     read(10,*)
     read(10,*) rbinmax,nbindata
     read(10,*) boxcenter(1:3)
-    read(10,*) boxlength,flgtrim,boxrim
+    read(10,*) boxlen_in,flgtrim,boxrim
     read(10,*) flghalfbox,flgcom4bin
     read(10,*)
     read(10,*) flg_compart,frac,dt
@@ -56,6 +58,10 @@
     read(10,*) nskip_particles
     read(10,*) rgb_scallevel,rgb_maxlevel,rgb_xgamma
     read(10,*)
+    dcen_mode=dcom_mode/10
+    com_mode=dcom_mode-10*dcen_mode
+    dcen_mode=abs(dcen_mode)
+    dcfrac=frac
     nlagrange=0
     do i=1,nlagrangemax
        read(10,*) rdum
@@ -69,7 +75,7 @@
     a_rot=adeg*pi/180.d0
     b_rot=bdeg*pi/180.d0
     c_rot=cdeg*pi/180.d0
-    useacc=scalacc>0.d0
+    useacc=existacc .and. scalacc>0.d0
     usetp=scaltp>0.d0
     if (wy_xyimage<=0.d0) then
        wy_xyimage=wx_xyimage
@@ -79,7 +85,7 @@
     endif
     if (nfile<=0) then
        nfile=abs(nfile)
-       nloop=nfile
+       nloop=nfile-1
        iloop=0; ofile=0
     else
        nloop=nfile-1
@@ -97,6 +103,7 @@
     if (flg_compart>=1.and.analysis_mode>=1) then
        open(iucompart,file='partial-com.dat',position='append')
     endif
+    all_live=1
     nskipped=0
 !    do iloop=1,nloop+nskipped
     do while (iloop<=nloop)
@@ -113,14 +120,14 @@
        fnametrunc=trim(fpath)//'part_'//ncharin//'.out'
        infofile=trim(fpath)//'info_'//ncharin//'.txt'
        outfile='part_'//ncharout//'.asc'
-       gpauxfile='gpaux_'//ncharout//'.asc'
-       print *,'outfile = ',trim(outfile)
+       gpauxfile='gpaux_'//ncharout//'.txt'
+!       print *,'outfile = ',trim(outfile)
 !       print *,'fpath     =',fpath
 !       print *,'fnametrunc=',fnametrunc
 !    stop
        inquire(file=trim(outfile),exist=file_exists)
        if (analysis_mode==1.or.analysis_mode<0) then
-          if (.not.file_exists) exit
+          if (.not.file_exists) cycle
           call read_data(outfile)
           read(iutimes,*) idum,tnow_myr
        else
@@ -129,7 +136,7 @@
                 if (update_mode==1) then
                    nskipped=nskipped+1
                 endif
-                print '(2a)','Skipping existing file: ',outfile
+                print '(2a)','Skipping existing file: ',trim(outfile)
                 prev_existed=.true.
                 first_write_comdata=.false.
                 cycle
@@ -142,19 +149,29 @@
                 cycle
              endif
           endif
+          inquire(file=trim(infofile),exist=ramses_file_exists)
+          if (.not.ramses_file_exists) then
+             if (first_nexmsg) then
+                print *,'Folder "',trim(fpath),'" does not exist. Skipping...'
+                first_nexmsg=.false.
+             endif
+             cycle
+          endif
           call read_ramses_info(infofile,nthreads,ncharin)
           call read_ramses_part(fnametrunc,nthreads,nptot,all_part,id_part)
+          !call find_staticparts(nptot,all_part,all_live)
 !          if (flg_splitpops>=1) then
           !this re-writes id_part!
           call split_populations(nptot,all_part,id_part)
 !          endif
           write(iutimes,'(a5,2x,f9.2)') ncharout,tnow_myr
-          call write_ramses_part(outfile,gpauxfile,nptot,all_part,id_part)
+          !print *,'>>>>>>>>>>>>>>>>>>> nptot = ',nptot
+          call write_ramses_part(outfile,gpauxfile,nptot,all_part,id_part,all_live)
           print *,'Processed files ',trim(fnametrunc),'*'
           print *,'Written file    ',outfile
 !          print *,'*********************************************'
           if (analysis_mode>=1.OR.flg_image>=1) then
-             call import_data(nptot,all_part,id_part)
+             call import_data(nptot,all_part,id_part,all_live)
           endif
        endif
 !       if (analysis_mode>=1) then
