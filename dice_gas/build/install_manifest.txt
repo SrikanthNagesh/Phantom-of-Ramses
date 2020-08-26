@@ -1,0 +1,2 @@
+/users/ithies/local/bin/dice
+/users/ithies/local/lib/libdicetools.so
