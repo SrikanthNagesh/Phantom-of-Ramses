@@ -7,23 +7,9 @@ Please then cut the extract_por folder and paste it into another directory of yo
 
 Files inside TAR archive (algorithm consists of the following 17 files):
 
-README
-Makefile
-rnd_array90.f90
-xybinsuite.f
-deviates.f90
-rqsort.f90
-densitycenter90.f90
-commons4ramses.f90
-format4ramses.f90
-radial_profile.f90
-partial_com.f90
-xyimage.f90
-vec3routines.f
-xbin05.f
-nextline.f
-analyse_ramses_data.f90
-fmtramses.par
+README, Makefile, rnd_array90.f90, xybinsuite.f, deviates.f90, rqsort.f90, densitycenter90.f90, commons4ramses.f90, format4ramses.f90, radial_profile.f90, partial_com.f90, xyimage.f90, 
+
+vec3routines.f, xbin05.f, nextline.f, analyse_ramses_data.f90, fmtramses.par
 
 Installation:
 make xpordata
