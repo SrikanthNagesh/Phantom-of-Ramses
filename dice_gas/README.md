@@ -73,4 +73,13 @@ Optionally, if you want the code to run faster, you can use the threading abilit
 cmake .. -DENABLE_THREADS=ON  
 make make install CMake will automatically look for the fftw3_threads library, and link it. Compilation flags can be specified with the keyword -DCMAKE_C_FLAGS  
 
-If you have some errors referring to unknown reference intel_fast_memset, it probably means that FFTW was compiled with intel icc compiler with specific optimisation flags. Thus, you will need icc to compile DICE.  
+If you have some errors referring to unknown reference intel_fast_memset, it probably means that FFTW was compiled with intel icc compiler with specific optimisation flags. Thus, you will need icc to compile DICE.    
+
+
+Reference:  
+http://adsabs.harvard.edu/abs/2016ascl.soft07002P  
+
+The QUMOND analogue of the Toomre disk stability condition is obtained from https://arxiv.org/abs/1808.10545.  
+The algorithm is based on applying QUMOND via the algebraic MOND approximation. The critical MOND adjustments are in the dice_vel.c file.  
+
+For queries, please contact Indranil Banik at indranilbanik1992@gmail.com.   
