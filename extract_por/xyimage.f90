@@ -14,10 +14,10 @@ module xyimage
   real(kind=8),dimension(nxybmax,nxybmax) :: qbin,qtbin,qbin_r,qbin_g,qbin_b
 contains
 
-  subroutine get_xycoords(i,edgemode,x,y)
+  subroutine get_xycoords(i,edgemode,x,y,rweight)
 ! Subroutine added at 2016-06-20
     integer :: i,edgemode
-    real(kind=8) :: x,y
+    real(kind=8) :: x,y,r,rweight
     real(kind=8),dimension(3) :: pos
     pos(1)=all_data(1,i)
     pos(2)=all_data(2,i)
@@ -27,14 +27,23 @@ contains
 !    x-z
           x=pos(1)
           y=pos(3)
-       else if (edgemode>=2) then
+          rweight=1.d0
+       else if (edgemode==2) then
 !    y-z
           x=pos(2)
           y=pos(3)
+          rweight=1.d0
+       else if (edgemode==3) then
+!    r-z
+          r=sqrt(pos(1)**2+pos(2)**2)
+          x=r
+          y=pos(3)
+          rweight=1.d0/max(r,1.d-12)
        else
 !    x-y
           x=pos(1)
           y=pos(2)
+          rweight=1.d0
        endif
     return
   end subroutine get_xycoords
@@ -44,23 +53,36 @@ contains
     real(kind=8) :: x0,xn,y0,yn!xy range
     real(kind=8) :: kw=1.d0,wa=1.d0,tage,kwa,kha=1.d0
     real(kind=8),dimension(3) :: pos
-    real(kind=8) :: x,y
+    real(kind=8) :: x,y,rweight,cx_use,cy_use,wx_use,wy_use
     INTEGER ibq,isinq
     DOUBLE PRECISION qcnt(0:1),qref(2)
     COMMON /xybaux/ qcnt,qref,ibq,isinq
     qcnt=0.d0
-    x0=cx_xyimage-wx_xyimage/2.d0
-    xn=x0+wx_xyimage
-    y0=cy_xyimage-wy_xyimage/2.d0
-    yn=y0+wy_xyimage
-    hx_xyimage=hxpix_xyimage*wx_xyimage/nbx_xyimage
-    hy_xyimage=hypix_xyimage*wy_xyimage/nby_xyimage
-    dx_pixel=wx_xyimage/nbx_xyimage
-    dy_pixel=wy_xyimage/nby_xyimage
+    if (edgemode==3) then
+       wx_use=wx_xyimage/2.d0
+       wy_use=wy_xyimage/2.d0
+       cx_use=cx_xyimage+wx_use/2.d0
+       cy_use=cx_xyimage
+    else
+       wx_use=wx_xyimage
+       wy_use=wy_xyimage
+       cx_use=cx_xyimage
+       cy_use=cx_xyimage
+    endif
+       
+    x0=cx_use-wx_use/2.d0
+    xn=x0+wx_use
+    y0=cy_use-wy_use/2.d0
+    yn=y0+wy_use
+    hx_xyimage=hxpix_xyimage*wx_use/nbx_xyimage
+    hy_xyimage=hypix_xyimage*wy_use/nby_xyimage
+    dx_pixel=wx_use/nbx_xyimage
+    dy_pixel=wy_use/nby_xyimage
     area_pixel=dx_pixel*dy_pixel
     mode=0
     do i=1,ndata
        if (i<=nskip_particles) cycle
+       if (ai_live(i)==0) cycle
 !       if (i==10000*int(i/10000)) print *,'i =',i,' of ',ndata
 !       pos(1)=all_data(1,i)
 !       pos(2)=all_data(2,i)
@@ -79,7 +101,7 @@ contains
 !          x=pos(1)
 !          y=pos(2)
 !       endif
-       call get_xycoords(i,edgemode,x,y)
+       call get_xycoords(i,edgemode,x,y,rweight)
        tage=tnow_myr-all_data(11,i)
        tage=tnow_myr-all_data(11,i)
        if (age_exp>0.and.age_thres/=0.d0) then
@@ -93,9 +115,9 @@ contains
           kha=1.d0
        endif
        if (massbinmode>=1) then
-          kw=all_data(7,i)/area_pixel
+          kw=all_data(7,i)/area_pixel * rweight
        else
-          kw=1.d0
+          kw=rweight
        endif
        if ((age_thres>0.d0).and.(tage>age_thres.or.all_data(11,i)<=0.d0)) then
 ! age_mode only: skip dm particles and stars older than age_threshold
@@ -116,7 +138,8 @@ contains
        qcnt=0.d0
        do i=1,ndata
           if (i<=nskip_particles) cycle
-          call get_xycoords(i,edgemode,x,y)
+          if (ai_live(i)==0) cycle
+          call get_xycoords(i,edgemode,x,y,rweight)
           tage=tnow_myr-all_data(11,i)
           if (age_exp>0.and.age_thres/=0.d0) then
              wa=(tage/abs(age_thres))**age_exp
@@ -138,7 +161,7 @@ contains
           else
              kw=0.d0
           endif
-          kw=kw*all_data(7,i)/area_pixel
+          kw=kw*all_data(7,i)/area_pixel 
 !          if (kw>0.d0) print '(a,3(e14.4))','kw =',tnow_myr,all_data(11,i),kw
           call wrap_xysmooth(mode,bmod,x,y,x0,xn,y0,yn,nbx_xyimage,nby_xyimage,&
                hx_xyimage*kha,hy_xyimage*kha,kw, xtab,ytab,qtbin)
@@ -175,6 +198,7 @@ contains
     mode_r=0;mode_g=0;mode_b=0
     do i=1,ndata
        if (i<=nskip_particles) cycle
+       if (ai_live(i)==0) cycle
        pos(1)=all_data(1,i)
        pos(2)=all_data(2,i)
        pos(3)=all_data(3,i)
