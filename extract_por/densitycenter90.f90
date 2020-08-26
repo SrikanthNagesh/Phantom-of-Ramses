@@ -11,6 +11,7 @@ Subroutine densitycenter(NDIM,OM,OPOS,NMAX,FRAC,MTHRES,POSC,&
 !     NMAX        : Total number of points
 !     FRAC        : Fraction of this used (randomly) for calculation
 !     MTHRES      : Bodies beyond this mass are skipped (sinks, black holes...)
+!     NSTAT       : Status line density (screen only; omitted if <=0)  
 !
 !     OUTPUT:
 !     POSC(3)     : Position of density center
@@ -79,7 +80,7 @@ Subroutine densitycenter(NDIM,OM,OPOS,NMAX,FRAC,MTHRES,POSC,&
         WRITE(*,*) "Bad Dimension (must be 1...3)"
      ENDIF
      DENSITIES(I)=MNEIBS/VOL!=\rho_{nneibs}^{(I)} in Casertano & Hut's notation
-     IF (i==nstat*int(i/MAX(nstat,1)).OR.i==nused) THEN
+     IF ((nstat>0.AND.(i==nstat*int(i/MAX(nstat,1)).OR.i==nused)) THEN
         !            write(*,*) "Did star No.",i,' of',nmax
         write(*,'(F6.2,A)') 100.*float(i)/nused,"% finished"
      ENDIF
