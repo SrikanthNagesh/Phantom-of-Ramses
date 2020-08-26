@@ -1,27 +1,19 @@
-**** EXTRACT AND ANALYSE RAMSES/POR DATA ****
-
+ **** EXTRACT AND ANALYSE RAMSES/POR DATA ****
 
 Download instructions:
-git clone https://SrikanthTN@bitbucket.org/SrikanthTN/bonnpor.git
+git clone https://SrikanthTN@bitbucket.org/SrikanthTN/bonnpor.git 
 
 Please then cut the extract_por folder and paste it into another directory of your choice. You may then delete the MOND folder if you wish.
 
 Files inside TAR archive (algorithm consists of the following 17 files):
 
 README
-
 Makefile
-
 rnd_array90.f90
-
 xybinsuite.f
-
 deviates.f90
-
 rqsort.f90
-
 densitycenter90.f90
-
 commons4ramses.f90
 format4ramses.f90
 radial_profile.f90
@@ -44,25 +36,38 @@ The fmtramses.par needs to be in the same folder from which the user calls the a
 
 The results are also written in this folder.
 
+
 Basic options in the parameter file which may be frequently changed (line number of parameter file given at start):
+
 1  Relative path to RAMSES simulation output folder (use '.' if same folder)
+
 2  Output No. (negative for all up to there, e.g. '-45' means all from 1 to 45). Using e.g. 45 will extract just snapshot 45, or however many snapshots there are (if this is <45).
+
 3  Number of CPU threads used by RAMSES during the simulation (leave at <= 0 for automatic detection)
+
 ...(Other options described in parameters file)
+
 8  Scale position unit (PoR output is multiplied by this factor)
+
 9  Scale velocity unit (as above)
+
 10 Scale mass unit (as above)
+
 11 Scale acceleration (if exists) and birth time (if exists) units.
-12 Boolean flag for existence of accelerations block (it exists in the 2015 POR
-   version but not in standard RAMSES).
+
+12 Boolean flag for existence of accelerations block (it exists in the 2015 POR version but not in standard RAMSES).
+   
 13 Optional rotation of the ASCII output (use 0. 0. 0. for no rotation)
 ...
 15 first number: Select mode: 0 - only convert to ASCII
-                1 - only analyse (assumes ASCII exists)
+        1 - only analyse (assumes ASCII exists)
 		>1- do both
 	 	<0- do neither (e.g. just create gnuplot image data from existing ASCII)
 If only extracting data to ASCII, options beyond this point are unused and should be left as they are.
+
 15 second number: Volume dimension used for binning (e.g. surface or spatial density, 2 = cylindrical binning, 3 = spherical binning)
+
+
 
 The remaining options are for radial binning (no warranty!), image (gnuplot format),
 and for a special kind of dark matter simulations (non-MONDian RAMSES) with three halos
