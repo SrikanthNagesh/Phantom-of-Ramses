@@ -1,5 +1,5 @@
 ## BONN Phantom of Ramses ## 
-BONNPoR is a bitbucket created by the Srikanth Togere Nagesh, under the supervision of Prof Pavel Kroupa, University of Bonn, Germany. This repository hosts all the software, algorithms and tools required
+BONNPoR is a bitbucket created by Srikanth Togere Nagesh, under the supervision of Prof Pavel Kroupa, University of Bonn, Germany. This repository hosts all the software, algorithms and tools required
 to setup, run and analyse Phantom of Ramses simulation. There are mainly 4 folders :
 
 1) dice_particle  
@@ -18,7 +18,7 @@ used for a hydrodynamical run, which can handle gas component of a disk.
 
 
 ## PoR_hydro ##
-Phantom of Ramses (PoR) is developed by Fabian Lueghausen in 2015. It is a patch to the original RAMSES by R. Teyssier. 
+Phantom of Ramses (PoR) is developed by Fabian Lüghausen in 2015. It is a patch to the original RAMSES by R. Teyssier. 
 Phantom of RAMSES allows the user to run the RAMSES simulation with MOND. "PoR_hydro" contains the 2015 version of 
 RAMSES package, which is compatible with the PoR patch. This PoR is customized by Indranil Banik and Ingo Thies for specific 
 scientific goal. However, it can be used for a general purpose as well. 
