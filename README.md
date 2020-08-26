@@ -18,7 +18,7 @@ used for a hydrodynamical run, which can handle gas component of a disk.
 
 
 ## PoR_hydro ##
-Phantom of Ramses (PoR) is developed by Fabian L√ºghausen in 2015. It is a patch to the original RAMSES by R. Teyssier. 
+Phantom of Ramses (PoR) has been developed by Fabian LÅghausen in 2015. It is a patch to the original RAMSES by R. Teyssier. 
 Phantom of RAMSES allows the user to run the RAMSES simulation with MOND. "PoR_hydro" contains the 2015 version of 
 RAMSES package, which is compatible with the PoR patch. This PoR is customized by Indranil Banik and Ingo Thies for specific 
 scientific goal. However, it can be used for a general purpose as well. 
