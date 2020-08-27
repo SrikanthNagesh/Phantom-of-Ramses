@@ -17,8 +17,14 @@ credit:
 Teyssier, R., "Cosmological hydrodynamics with adaptive mesh refinement. 
 A new high resolution code called RAMSES", 2002, A&A, 385, 337
 
-The latest version of the code is available for download and documentation in:  
-https://bitbucket.org/rteyssie/ramses  
+The code is available for download and documentation in
+https://bitbucket.org/rteyssie/ramses
+
+You can quickly test your installation by executing:
+$ cd bin
+$ make
+$ cd ..
+$ bin/ramses1d namelist/tube1d.nml
 
 Enjoy !
 
