@@ -8,12 +8,12 @@ to setup, run and analyse Phantom of Ramses simulation. There are mainly 4 folde
 4) extract_por  
 
 ## dice_particle ##
-DICE is developed by V. Perret and modified by Roy Truelove and Indranil Banik to accomodate Milgromian Dynamics (MOND).  
+DICE is developed by V. Perret and modified by Roy Truelove, Indranil Banik and Ingo Thies to accomodate Milgromian Dynamics (MOND).  
 "dice_particle" contains the mondified version of DICE software. Dice can be used to generate initial conditions for a disk galaxy, but this version of dice   
 only used for a particle-only run (N-Body run only). 
 
 ## dice_gas ##
-"dice_gas" contains the mondified version of DICE software. Dice can be used to generate initial conditions for a disk galaxy, but this version of dice   
+"dice_gas" contains the mondified version of the DICE software. Dice can be used to generate initial conditions for a disk galaxy, but this version of dice   
 used for a hydrodynamical run, which can handle gas component of a disk. 
 
 
