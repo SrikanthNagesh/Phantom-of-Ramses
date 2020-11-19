@@ -12,7 +12,7 @@ SOLVER = hydro
 #PATCH = ../patch/phantom_units
 #PATCH = ../patch/phantom_staticparts
 #PATCH = ../patch/hydro/phantom_merger
-PATCH = /users/tnsrikanth/Desktop/RAMSES/ramses/patch/hydro/phantom_extfield
+PATCH = ../Desktop/RAMSES/ramses/patch/hydro/phantom_extfield
 EXEC = ramses
 #############################################################################
 GITBRANCH = $(shell git rev-parse --abbrev-ref HEAD)

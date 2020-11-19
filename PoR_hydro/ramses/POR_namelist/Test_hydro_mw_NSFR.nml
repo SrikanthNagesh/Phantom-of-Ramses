@@ -22,7 +22,7 @@ tend=5000 !10Gyr
 
 &INIT_PARAMS
 filetype='ascii'
-initfile(1)='/users/tnsrikanth/local/dice_localgroup/build/bin'
+initfile(1)='.'
 /
 
 &AMR_PARAMS
@@ -67,9 +67,6 @@ T2_star=400.0d3
 z_ave=1.0d0
 /
 
-&EOS_PARAMS
-eos_type='isothermal'
-/
 
 &HYDRO_PARAMS
 gamma=1.6666
@@ -119,8 +116,8 @@ flg_extrcfile=2
 IG_density_factor=1.0e-2
 T2_ISM=500.d3
 scale_a2=1.
-Vcirc_dat_file1='/users/tnsrikanth/local/dice_localgroup/build/bin/Milky_Way_rotation_curve.txt'
-Vcirc_dat_file2='/users/tnsrikanth/local/dice_localgroup/build/bin/Milky_Way_rotation_curve.txt' !Rotation curves
+Vcirc_dat_file1='Milky_Way_rotation_curve.txt'
+Vcirc_dat_file2='Milky_Way_rotation_curve.txt' !Rotation curves
 ic_part_file_gal1='Milky_Way_output_p2_k0.txt'
 ic_part_file_gal2='Milky_Way_output_p2_k0.txt'
 gal_center1=0.,0.,0.
@@ -128,7 +125,7 @@ gal_center2=1000,0.,0.
 Vgal1=0.,0.,0 !Do not touch anything below this.
 Vgal2=0.,0.,0.
 flg_axsph=0
-gal_axis1=0.,0.,-1.
+gal_axis1=0.,0.,1.
 gal_axis2=0.,0.,1.
 kgasrad=1.0
 kgashsc=1.0
