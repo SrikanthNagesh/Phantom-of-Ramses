@@ -1,0 +1,8 @@
+/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/CMakeFiles/install/strip.dir
+/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/CMakeFiles/install/local.dir
+/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/CMakeFiles/dice.dir
+/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/CMakeFiles/dicetools.dir
+/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/CMakeFiles/install.dir
+/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/CMakeFiles/edit_cache.dir
+/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/CMakeFiles/rebuild_cache.dir
+/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/CMakeFiles/list_install_components.dir

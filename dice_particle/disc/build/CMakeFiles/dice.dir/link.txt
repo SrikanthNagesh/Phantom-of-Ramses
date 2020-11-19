@@ -1,0 +1,1 @@
+/usr/bin/cc -O3 -DNDEBUG  -rdynamic CMakeFiles/dice.dir/src/dice.c.o  -o bin/dice  -L/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/lib  -L/users/tnsrikanth/local/lib -Wl,-rpath,/users/tnsrikanth/Desktop/bonnpor/dice_particle/disc/build/lib:/users/tnsrikanth/local/lib: lib/libdicetools.so -lgsl -lgslcblas -lfftw3 -lm 
