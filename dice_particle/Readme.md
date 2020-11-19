@@ -52,13 +52,11 @@ cd ..
 Compile & Install  
 You can checkout the latest version in the Git repository by typing:  
 
-1)  git clone git@bitbucket.org:SrikanthTN/bonnpor.git      
-
-2)  git clone https://SrikanthTN@bitbucket.org/SrikanthTN/bonnpor.git        
-
+git clone git@bitbucket.org:SrikanthTN/bonnpor.git  or    
+git clone https://SrikanthTN@bitbucket.org/SrikanthTN/bonnpor.git   or    
 Please then cut the disc subfolder in the init_conditions folder and paste it into your home directory. You may then delete the MOND folder if you wish.  
 
-The DICE package comes with the CMake cross-platform build system. So technically, you donï¿½t have to worry so much about the compilation. Make sure you have cmake installed by typing:  
+The DICE package comes with the CMake cross-platform build system. So technically, you don’t have to worry so much about the compilation. Make sure you have cmake installed by typing:  
 
 cmake --version  
 If your version is older than cmake 2.6, you will have to update your system to a more recent version of cmake. To generate the makefile, type:  

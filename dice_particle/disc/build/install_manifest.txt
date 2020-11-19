@@ -1,0 +1,2 @@
+/users/tnsrikanth/local/bin/dice
+/users/tnsrikanth/local/lib/libdicetools.so
