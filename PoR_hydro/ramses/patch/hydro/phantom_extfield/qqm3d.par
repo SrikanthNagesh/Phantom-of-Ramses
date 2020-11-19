@@ -1,0 +1,57 @@
+**** Setup parameters for qqm4ramses ****
+8       2.5     4.    1         nsize,fsize,scalh_ini,balance values
+1       1       1.              init_mode, deviate mode (0:linear, 1:Gaussian), deviate_power
+0.0                             initial corner master values
+2.      1.4     2.8     0       hreduce,hrmin,hrmax,randomize between hrmin and hrmax
+1       0       1.0     1.0     hr mode, stop randomize h after n iterations (<=0:off), hreduce iter factor+power
+309562  -1                      seed,mode
+3       0                       select z axis (i.e. 'movie' time axis), select slice
+-0.25   0.001                   contour level 1,tol
+0.0     0.01                    contour level 2
+0.25    0.001                   contour level 3
+-1      1                       output mode (<0:nothing, 0:only stats, 1:level cloud, 2:full), rescale borders to unity
+---- Binning params ----
+-2.     2.      400             x0,xn,nb
+---- Corner perturbation scaling ----
+0.2             scalh00
+---- Feature power spectrum ----
+0.1             scalh01
+0.2             scalh02
+0.5             scalh03
+1.              scalh04
+0.7             scalh05
+0.4             scalh06
+0.2             scalh07
+0.1             scalh08
+0.05            scalh09
+0.025           scalh10
+0.0125          scalh11
+0.00625         scalh12
+---- Corner initial values ----
+0.      x01
+0.      x02
+0.      x03
+0.      x04
+0.      x05
+0.      x06
+0.      x07
+0.      x08
+0.      x09
+0.      x10
+0.      x11
+0.      x12
+0.      x13
+0.      x14
+0.      x15
+0.      x16
+0.      x17
+0.      x18
+0.      x19
+0.      x20
+0.      x21
+0.      x22
+0.      x23
+0.      x24
+0.      x25
+0.      x26
+0.      x27

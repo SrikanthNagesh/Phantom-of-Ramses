@@ -1,0 +1,26 @@
+2444c2444
+<     double Min_Q, Min_Q_location, u, u_1, u_2, force, dforcedr, kappa_sqrd, g_N_total, Half_K_0, G_Sigma_eff;
+---
+>     double Min_Q, Min_Q_location, u_1, u_2, force, dforcedr, kappa_sqrd, g_N_total, Half_K_0; //, G_Sigma_eff;
+2545c2545
+<             g_N_z = 2.0*pi*G*(Sigma_stars*tanh(h/h_stars)*tanh_1_inv + Sigma_gas) + g_N_r*h/sqrt(radius*radius + h*h);
+---
+>             g_N_z = 2.0*pi*G*(Sigma_stars*tanh(h/h_stars)*tanh_1_inv + Sigma_gas) + g_N_r*h/sqrt(radius*radius + h*h)*tanh(radius/h_stars); //Line altered.
+2561,2564d2560
+< 
+< 
+< 	//debug, no physics:+
+< 	//h_values[n] = sqrt(h*gal->comp_scale_length[0]);
+2566,2567d2561
+< 
+< 	
+2603c2597
+<         g_N_z = 2.0*pi*G*surface_density;
+---
+>         g_N_z = 2.0*pi*G*(Sigma_stars*tanh(h/h_stars)*tanh_1_inv + Sigma_gas) + g_N_r*h/sqrt(radius*radius + h*h)*tanh(radius/h_stars); //Line altered.
+2606,2607c2600,2601
+<         G_Sigma_eff = G*surface_density*mond_nu_function(g_N_total)*(1.0 + Half_K_0);
+<         Q = sqrt(sigma_sq*fabs(kappa_sqrd))/(pi*G_Sigma_eff); //G*surface_density replaced with G_Sigma_eff.
+---
+>         //G_Sigma_eff = G*surface_density;
+>         Q = sqrt(sigma_sq*fabs(kappa_sqrd))*mond_nu_function(g_N_total)*(1.0 + Half_K_0)/(0.5*g_N_z); //G*surface_density replaced with 0.5*g_N_z, line altered.
