@@ -18,13 +18,13 @@ used for a hydrodynamical run, which can handle gas component of a disk.
 
 
 ## PoR_hydro ##
-Phantom of Ramses (PoR) has been developed by Fabian Lueghausen in 2015. It is a patch to the original RAMSES by R. Teyssier. 
+Phantom of Ramses (PoR) was developed by Fabian Lueghausen in 2015. It is a patch to the original RAMSES by R. Teyssier. 
 Phantom of RAMSES allows the user to run the RAMSES simulation with MOND. "PoR_hydro" contains the 2015 version of 
 RAMSES package, which is compatible with the PoR patch. This PoR is customized by Indranil Banik and Ingo Thies for specific 
 scientific goal. However, it can be used for a general purpose as well. 
 
 ## extract_por ##
-Extract_por is an data extraction tool developed by Ingo Thies. This tools is useful in extracting and analysing the PoR simulation outputs.
+"extract_por" is an data extraction tool developed by Ingo Thies. This tools is useful in extracting and analysing the PoR simulation outputs.
 
 
 ## PoR_manual.pdf 
