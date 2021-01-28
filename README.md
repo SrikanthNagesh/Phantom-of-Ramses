@@ -27,7 +27,7 @@ scientific goal. However, it can be used for a general purpose as well.
 Extract_por is an data extraction tool developed by Ingo Thies. This tools is useful in extracting and analysing the PoR simulation outputs.
 
 
-##PoR_manual.pdf## is a concise manual that describes how to use the aformentioned software to simulate a disc galaxy in Milgromian and Newtonian gravity. 
+## PoR_manual.pdf ## is a concise manual that describes how to use the aformentioned software to simulate a disc galaxy in Milgromian and Newtonian gravity. 
 The manual is available on arxiv as well, https://arxiv.org/abs/2101.11011 
 
 ## Cloning this repository 
