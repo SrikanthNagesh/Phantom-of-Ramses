@@ -8,7 +8,7 @@ to setup, run and analyse disc galaxy simulations using Phantom of Ramses. There
 4) extract_por  
 
 ## dice_particle ##
-DICE is developed by V. Perret and modified by Roy Truelove, Indranil Banik and Ingo Thies to accomodate Milgromian Dynamics (MOND).  
+DICE was developed by V. Perret and later mondified by Roy Truelove, Indranil Banik and Ingo Thies to accomodate Milgromian Dynamics (MOND).  
 "dice_particle" contains the mondified version of DICE software. Dice can be used to generate initial conditions for a disk galaxy, but this version of dice   
 only used for a particle-only run (N-Body run only). 
 
@@ -27,8 +27,9 @@ scientific goal. However, it can be used for a general purpose as well.
 Extract_por is an data extraction tool developed by Ingo Thies. This tools is useful in extracting and analysing the PoR simulation outputs.
 
 
-## PoR_manual.pdf ## is a concise manual that describes how to use the aformentioned software to simulate a disc galaxy in Milgromian and Newtonian gravity. 
-The manual is available on arxiv as well, https://arxiv.org/abs/2101.11011 
+## PoR_manual.pdf ## 
+We have uploaded a manual that briefly describes the procedure to use Phantom of RAMSES software to perform a disc galaxy simulation, along with some other examples.
+The manual is available on arxiv in a citable format, https://arxiv.org/abs/2101.11011 
 
 ## Cloning this repository 
 One can download the entire package by clicking on "clone" on the top right corner of this page. One can just copy the command to the terminal and extract package.
