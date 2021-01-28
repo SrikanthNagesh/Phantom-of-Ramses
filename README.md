@@ -1,4 +1,4 @@
-## BONN Phantom of Ramses ## 
+## BONN Phantom of Ramses 
 BONNPoR is a bitbucket created by Srikanth Togere Nagesh, under the supervision of Prof Pavel Kroupa, University of Bonn, Germany. This repository hosts all the software, algorithms and tools required
 to setup, run and analyse disc galaxy simulations using Phantom of Ramses. There are mainly 4 folders :
 
@@ -27,7 +27,7 @@ scientific goal. However, it can be used for a general purpose as well.
 Extract_por is an data extraction tool developed by Ingo Thies. This tools is useful in extracting and analysing the PoR simulation outputs.
 
 
-## PoR_manual.pdf ## 
+## PoR_manual.pdf 
 We have uploaded a manual that briefly describes the procedure to use Phantom of RAMSES software to perform a disc galaxy simulation, along with some other examples.
 The manual is available on arxiv in a citable format, https://arxiv.org/abs/2101.11011 
 
