@@ -35,4 +35,4 @@ The manual is available on arxiv in a citable format, https://arxiv.org/abs/2101
 One can download the entire package by clicking on "clone" on the top right corner of this page. One can just copy the command to the terminal and extract package.
 
 
-## All the aforementioned software and tools are tested and are rated to work. Contact:- tnsrikanth@uni-bonn.de
+## All the aforementioned software and tools are tested and are rated to work. Contact:- tnsrikanth@uni-bonn.de, indranilbanik1992@gmail.com
