@@ -28,7 +28,8 @@ scientific goal. However, it can be used for a general purpose as well.
 "extract_por" is an data extraction tool developed by Ingo Thies. This tools is useful in extracting and analysing the PoR simulation outputs.
 
 ## rdramses##
-It is also an extraction tool used to analyse hydrodynamical simulations output of PoR.
+It is also an extraction tool used to analyse hydrodynamical simulation outputs of PoR.
+It was developed by Floriant Renaud and modified by Indranil Banik, Ingo Thies and, Nils Wittenburg. 
 
 ## PoR_manual.pdf 
 We have uploaded a manual that briefly describes the procedure to use Phantom of RAMSES software to perform a disc galaxy simulation, along with some other examples.
