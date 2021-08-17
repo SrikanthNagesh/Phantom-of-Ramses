@@ -668,6 +668,7 @@ subroutine init_part
         !filename=TRIM(initfile(levelmin))//'/ic_part'
         filename=TRIM(initfile(levelmin)) !Modified by EA
         if(myid==1)then
+           write(*,*)initfile
            open(10,file=filename,form='formatted')
            indglob=0
         end if
