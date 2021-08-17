@@ -305,12 +305,12 @@ subroutine init_part
                     read_pos = .false.
                  else
                     read_pos = .true.
-                    if(myid==1)write(*,*)'Reading file '//TRIM(filename_x)
+                    if(myid==1)write(6,*)'Reading file '//TRIM(filename_x)
                  end if
 
               endif
 
-              if(myid==1)write(*,*)'Reading file '//TRIM(filename)
+              if(myid==1)write(6,*)'Reading file '//TRIM(filename)
                                
               if(multiple)then
                  ilun=myid+10
