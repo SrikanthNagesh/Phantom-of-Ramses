@@ -1,0 +1,13 @@
+Cosmo_patch:
+The folder contains all files for the cosmology patch for PoR.
+Just copy the whole folder into the PoR repository, where the other patches are (ramses/patch/hydro) and change your Makefile accordingly before recompiling.
+
+music and ahf:
+Please carefully read the manual for these programs in order to install them!!!
+
+music:
+There are only minor changes to music, i.e. only the output routine to the grafic2 format is altered to give PoR also Omega_b as an input.
+
+ahf:
+Only changed the conversion routine from ramses data to gadget2 to make it work for PoR.
+The user should get familiar with the Makefile.config and the define.h, which are described in the manual, as this is where the main options for the code are set.
