@@ -678,6 +678,7 @@ subroutine init_part
         filename=TRIM(initfile(levelmin))//'/'//trim(ic_part_file_gal1)
         if(myid==1)then
            open(10,file=filename,form='formatted')
+           write(6,*) "hello, filename is ",filename  		!Added by STN
            indglob=0
         end if
         eof=.false.

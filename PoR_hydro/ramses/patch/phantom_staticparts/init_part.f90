@@ -305,12 +305,12 @@ subroutine init_part
                     read_pos = .false.
                  else
                     read_pos = .true.
-                    if(myid==1)write(*,*)'Reading file '//TRIM(filename_x)
+                    if(myid==1)write(6,*)'Reading file '//TRIM(filename_x) !modified by STN
                  end if
 
               endif
 
-              if(myid==1)write(*,*)'Reading file '//TRIM(filename)
+              if(myid==1)write(6,*)'Reading file '//TRIM(filename) !modified by STN
                                
               if(multiple)then
                  ilun=myid+10
@@ -666,8 +666,9 @@ subroutine init_part
         if(TRIM(initfile(levelmin)).NE.' ')then
 
         !filename=TRIM(initfile(levelmin))//'/ic_part'
-        filename=initfile(levelmin) !Modified by EA
+        filename=TRIM(initfile(levelmin)) !Modified by EA
         if(myid==1)then
+           write(*,*)initfile
            open(10,file=filename,form='formatted')
            indglob=0
         end if

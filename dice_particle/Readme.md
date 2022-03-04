@@ -1,5 +1,6 @@
 This is a program for setting up exponential disk galaxies in Modified Newtonian Dynamics using the algebraic MOND approximation (implemented in the force functions at the end of the dice_vel.c file in the src folder). The mass of each particle is varied to maintain a similar mass in the central region and a similar radial resolution in the outer region. This maximises the chance that the disk is stable. The outer radial limit can be altered but should exceed about 10 scale lengths. It is also easy to set the code up to use equal mass particles, in this case search dice_structure.c in the src folder for the two comments with "equal mass" and follow the instructions. Within each component, the relative mass of each particle is specified by its gal->w property, but particles in different components with the same gal->w could have different masses. The normalisation is done using the fix_masses routine developed by Roy Truelove and Indranil Banik. The cylindrical radius of each particle is calculated from a random number. The Markov Chain Monte Carlo procedure in the original algorithm has been disabled. Instead, you must be able to tell the computer how to go from some random numbers to a position such that the particles follow the correct density distribution, when weighted according to the weights you specify. Example: cylindrical radius is uniform out to 20 scale lengths, the weight is u*exp(-u) where u = r_cyl/scale_length, thus yielding an exponential disk. This is just an example and would lead to an unstable disk, but other decompositions are of course possible between the particle distribution and relative weights. Their product determines the actual density distribution.
 
+
 To change file name:  
 Search for Galaxy_name in dice.h, need to provide names if galaxy has only one component or if there are multiple components.  
 If longer file names are needed: go to dice_io.c and dice_init.c and allocate more space to outfilename.  
@@ -56,7 +57,7 @@ git clone git@bitbucket.org:SrikanthTN/bonnpor.git  or
 git clone https://SrikanthTN@bitbucket.org/SrikanthTN/bonnpor.git   or    
 Please then cut the disc subfolder in the init_conditions folder and paste it into your home directory. You may then delete the MOND folder if you wish.  
 
-The DICE package comes with the CMake cross-platform build system. So technically, you don’t have to worry so much about the compilation. Make sure you have cmake installed by typing:  
+The DICE package comes with the CMake cross-platform build system. So technically, you donï¿½t have to worry so much about the compilation. Make sure you have cmake installed by typing:  
 
 cmake --version  
 If your version is older than cmake 2.6, you will have to update your system to a more recent version of cmake. To generate the makefile, type:  

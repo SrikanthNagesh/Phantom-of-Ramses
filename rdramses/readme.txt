@@ -47,14 +47,22 @@ rdr_00001_l9_centered_cpu000001.hydro
 
 The first '00001' is the number of the original POR output, 'l9' shows the maximum level of refinement of the simulation, 'cpu00001' shows the core-number 
 (this part is missing for runs without mpi) and '.hydro' shows the main option, e.g. 'hydro' for the -hydro option or 'part' for the -part option etc.
-The hydro output contains, x y z vx vy vz rho level m temp
-The units are physical units and the conversion is done automatically.
+The hydro output contains, x y z vx vy vz rho level m temp.
 [position] = kpc
 [velocity] = km/s
 [density] = H/cm^3
 [level] = unitless, as it just shows the refinement-level of the gas-cell
 [mass] = Msun
 [temperature] = K 
+
+The units are physical units and the conversion is done automatically in this version. However, if one wants to handle the unit conversions manually,
+one needs to comment out line number 1513 in the rdramses_itib.f90 file, and uncomment line 1512. Line 1512 gives the output in default RAMSES units and one 
+can then convert them manually. The algorithm has been tested for isolated galaxy runs and cosmological runs. In case one decides to let rdramses
+handle the unit conversions, then depending on the type of simulation - isolated galaxy or cosmological run - one must comment or uncomment line
+number 407 in the rdramses_itib.f90 file. This line is commented out in this version, in case one wants to use this on cosmological run,
+it is recommended to uncomment line 407.
+
+
 
 For batch processing the following bash script can be used. It takes a few minutes per output snapshot, so consider running over
 night if many outputs are present. Given that the relative path to a simulation folder containing 100 snapshots is
