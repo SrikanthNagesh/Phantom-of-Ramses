@@ -11,3 +11,9 @@ There are only minor changes to music, i.e. only the output routine to the grafi
 ahf:
 Only changed the conversion routine from ramses data to gadget2 to make it work for PoR.
 The user should get familiar with the Makefile.config and the define.h, which are described in the manual, as this is where the main options for the code are set.
+
+phantom_cosmo.nml:
+Namelist file for a cosmology run with gas, without star formation, with movies and for refinement levels between level_min=7 and level_max=10.
+Please make sure that your refinement range is covered by the initial conditions you set in music, i.e. you have a folder for every respective refinemnt level.
+Caution: With this version one needs to convert the movie output to physical or comoving units (different to a non-cosmological run), e.g. the positions are in code units (between 0 and 1)
+so one has to scale this with the boxlength (either comoving or physical, depending on what one wants to show).
