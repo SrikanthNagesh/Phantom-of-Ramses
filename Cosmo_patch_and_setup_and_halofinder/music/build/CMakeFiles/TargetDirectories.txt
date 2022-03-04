@@ -1,0 +1,3 @@
+/users/nwittenburg/local/music/build/CMakeFiles/rebuild_cache.dir
+/users/nwittenburg/local/music/build/CMakeFiles/MUSIC.dir
+/users/nwittenburg/local/music/build/CMakeFiles/edit_cache.dir
