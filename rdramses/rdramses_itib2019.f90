@@ -404,7 +404,7 @@ program rdramses
 !  if(cosmo) scale_l = aexp * boxlen_ini * 3.08d24 / (h0/100)
 
 ! change for cosmo runs: scale_l = scale_l/boxlen NW****************************************
-scale_l = scale_l/boxlen
+!scale_l = scale_l/boxlen
 
 !! length in kpc
 scale_lkpc = scale_l / 3.085677581282D21 ! (length [cm]) / (3e21 [cm/kpc])
