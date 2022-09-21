@@ -325,7 +325,8 @@ subroutine init_mond
         a0 = a0_ms2*100.d0 / scale_l * scale_t**2  ! converts from [cm s^-2]  into  [kpc / [user time unit]^2]
     elseif (a0_ms2<0 .and. a0<0 .and. mond) then
         a0_ms2 = a0/100.d0 * scale_l / scale_t**2
-    if (myid==1) write(*,*) ' ERROR: a0 parameter missing'
+    elseif (myid==1) then 
+	write(*,*) ' ERROR: a0 parameter missing'
         call clean_stop
     endif
 

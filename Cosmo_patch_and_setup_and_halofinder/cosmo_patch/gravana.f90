@@ -36,18 +36,26 @@ subroutine gravana(x,force,dx,ncell)
         end do
      enddo
      do i = 1,ncell
-         r(i)=sqrt(r(i))
+         r(i) = sqrt(r(i))
      end do
 
      if (connected_Mond) then
         if (Activate_g_ext) then !Added by IB based on Arxiv: 1509.08457.
             constant = -multipole(1)*nu_ext
-            do i = 1, ncell
-                r_inv = 1/r(i)
-                cos_theta = sum(g_ext_dir(:)*x(i, :))*r_inv
-                force(i, :) = -2.0d0*u_Lambda_eff*x(i, :) + &
-                constant*r_inv*r_inv*(K_0_ext*cos_theta*g_ext_dir(:) + r_inv*x(i, :)*(1.0d0 + 0.5d0*K_0_ext*(1.0d0 - 3.0d0*cos_theta*cos_theta)))
-            end do
+            if (cosmo) then
+                do i = 1, ncell
+                    r_inv = 1/r(i)
+                    cos_theta = sum(g_ext_dir(:)*x(i, :))*r_inv
+                    force(i, :) = constant*r_inv*r_inv*(K_0_ext*cos_theta*g_ext_dir(:) + r_inv*x(i, :)*(1.0d0 + 0.5d0*K_0_ext*(1.0d0 - 3.0d0*cos_theta*cos_theta)))
+                end do
+            else
+                do i = 1, ncell
+                    r_inv = 1/r(i)
+                    cos_theta = sum(g_ext_dir(:)*x(i, :))*r_inv
+                    force(i, :) = -2.0d0*u_Lambda_eff*x(i, :) + &
+                    constant*r_inv*r_inv*(K_0_ext*cos_theta*g_ext_dir(:) + r_inv*x(i, :)*(1.0d0 + 0.5d0*K_0_ext*(1.0d0 - 3.0d0*cos_theta*cos_theta)))
+                end do
+            end if
         else
         ! Compute MONDian acceleration a_i = -sqrt(G*M*a0*aexp)*x_i/r^2  (a ~ 1/r)
         constant = -sqrt(multipole(1)*a0*aexp**4) !aexp factor added by IB for cosmo runs.
@@ -56,10 +64,17 @@ subroutine gravana(x,force,dx,ncell)
         !      force(i,idim) = (const/r(i)**2 - 2.0d0*u_Lambda_eff)*x(i,idim) !Added by IB.
         !   end do
         !enddo
-        do i = 1, ncell !Above block simplified by IB.
-            Force_constant = const/r(i)**2 - 2.0d0*u_Lambda_eff !Added by IB.
-            force(i, :) = Force_constant*x(i, :)
-        end do
+        if (cosmo) then
+            do i = 1, ncell !Above block simplified by IB.
+                Force_constant = const/r(i)**2
+                force(i, :) = Force_constant*x(i, :)
+            end do
+        else
+            do i = 1, ncell !Above block simplified by IB.
+                Force_constant = const/r(i)**2 - 2.0d0*u_Lambda_eff !Added by IB.
+                force(i, :) = Force_constant*x(i, :)
+            end do
+        end if
 end if
      else
         ! Compute Newtonian acceleration a_i = -G*M*x_i/r^3  (a ~ 1/r^2)
@@ -163,16 +178,30 @@ subroutine phi_ana(xx, rr, pp, ngrid)
 if (Activate_g_ext) then !Added by IB based on Arxiv: 1509.08457.
     constant = -multipole(1)*nu_ext
     M_inv = 1.0d0/multipole(1)
-    do i = 1,ngrid
-        r_inv = 1/rr(i)
-        cos_theta = sum(g_ext_dir(:)*(xx(i, :) - multipole(2:ndim+1)*M_inv))*r_inv
-        pp(i) = constant*r_inv*(1.0d0 + 0.5d0*K_0_ext*(1 - cos_theta*cos_theta)) + u_Lambda_eff*rr(i)*rr(i)
-    end do
+    if (cosmo) then
+        do i = 1,ngrid
+            r_inv = 1/rr(i)
+            cos_theta = sum(g_ext_dir(:)*(xx(i, :) - multipole(2:ndim+1)*M_inv))*r_inv
+            pp(i) = constant*r_inv*(1.0d0 + 0.5d0*K_0_ext*(1 - cos_theta*cos_theta))
+        end do
+    else
+        do i = 1,ngrid
+            r_inv = 1/rr(i)
+            cos_theta = sum(g_ext_dir(:)*(xx(i, :) - multipole(2:ndim+1)*M_inv))*r_inv
+            pp(i) = constant*r_inv*(1.0d0 + 0.5d0*K_0_ext*(1 - cos_theta*cos_theta)) + u_Lambda_eff*rr(i)*rr(i)
+        end do
+    end if
 else
      constant = sqrt(multipole(1)*a0*aexp**4) !aexp factor added by IB for cosmo runs.
-     do i=1,ngrid
-        pp(i)=constant*log(rr(i)) + u_Lambda_eff*rr(i)*rr(i) !Added by IB.
-     end do
+     if (cosmo) then
+         do i=1,ngrid
+            pp(i)=constant*log(rr(i))
+         end do
+     else
+         do i=1,ngrid
+            pp(i)=constant*log(rr(i)) + u_Lambda_eff*rr(i)*rr(i) !Added by IB.
+         end do
+     end if
 end if
   else
      ! Compute the Newtonian potential, phi = -G M/r

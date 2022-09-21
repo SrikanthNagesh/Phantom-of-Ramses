@@ -318,7 +318,8 @@ Sum_abs_z_eff_dir = abs(z_eff_dir_x) + abs(z_eff_dir_y) + abs(z_eff_dir_z)
 #endif
 
 
-
+! Deal with hydro variables
+if(hydro) then
   ! Loop over levels
   do ilevel=levelmin,nlevelmax_frame
 !     print *,'ilevel =',ilevel,levelmin,nlevelmax_frame
@@ -579,6 +580,8 @@ Sum_abs_z_eff_dir = abs(z_eff_dir_x) + abs(z_eff_dir_y) + abs(z_eff_dir_z)
      ! End loop over grids
   end do
   ! End loop over levels
+end if
+! End block if hydro 
 
   ! Loop over particles
 !  print *,'***************************************************'
