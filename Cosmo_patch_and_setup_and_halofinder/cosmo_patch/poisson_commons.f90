@@ -60,7 +60,7 @@ module mond_parameters
   real(dp) :: a0 = -1              ! a0 in user time units
   real(dp) :: a0_ms2 = 1.2d-10    ! a0 in m/s^2, 1.2d-10.
   !Activate_g_ext and variables below added by IB.
-  real(dp) :: H_0_kms_Mpc = 67.3d0 !67.3d0.
+  real(dp) :: H_0_kms_Mpc = 67.81d0 !67.81d0.
   real(dp) :: Omega_Lambda_0 = 0.685d0 !0.685d0
   !real(dp) :: Omega_Lambda_0 = 6.85d0!test
   real(dp) :: g_ext_dir_L_degrees = 276.0d0 !Galactic longitude of the external field direction, 276.0d0.
@@ -91,7 +91,7 @@ module mond_commons
   real(dp) :: a0_i   		      ! inverse of a0
   real(dp) :: g_ext_dir(3), g_ext_dir_L, g_ext_dir_b, Degree !Added by IB to handle g_ext direction.
   real(dp) :: K_0_ext = 0.0d0, nu_ext = 0.0d0, g_ext = 0.0d0, g_N_ext = 0.0d0, g_N_ext_x, g_N_ext_y, g_N_ext_z !Added by IB to handle g_ext magnitude.
-  real(dp) :: H_0, rho_Lambda_eff, u_Lambda_eff !Added by IB to handle dark energy.
+  real(dp) :: H_0, rho_Lambda_eff = 0.0d0, u_Lambda_eff = 0.0d0 !Added by IB to handle dark energy.
   real(dp) :: FOUR_PI_G
 
   ! Used in compute_pdm_density_at_levelmin
@@ -363,10 +363,14 @@ subroutine init_mond
     g_N_ext_y = g_N_ext*g_ext_dir(2)
     g_N_ext_z = g_N_ext*g_ext_dir(3)
 
-    !Block added by IB to handle dark energy.
-    H_0 = H_0_kms_Mpc*1.0d5/3.08568d24*scale_t
-    rho_Lambda_eff = -3.0d0/Four_pi_G*H_0*H_0*Omega_Lambda_0
-    u_Lambda_eff = -0.5d0*H_0*H_0*Omega_Lambda_0
+    if (cosmo) then
+      rho_Lambda_eff = 0.0d0
+      u_Lambda_eff = 0.0d0
+    else !Block added by IB to handle dark energy.
+      H_0 = H_0_kms_Mpc*1.0d5/3.08568d24*scale_t
+      rho_Lambda_eff = -3.0d0/Four_pi_G*H_0*H_0*Omega_Lambda_0
+      u_Lambda_eff = -0.5d0*H_0*H_0*Omega_Lambda_0
+    end if
 
     !  The follwing arrays (ref_nbc, ref_nbpg, ggg, hhh) are used in
     !  compute_pdm_density_at_levelmin
@@ -1053,10 +1057,17 @@ subroutine compute_pdm_density_at_levelmin(ilevel,icount)
              call get_nu(nuz2(i), nuz2(i))  ! nu(x) at point B_z
 
              ! Finally: rho_mond = rho + rho_ph
-             rho_mond(ind_cell(i)) = rho_Lambda_eff + rho_newton(ind_cell(i))    &
+             if (cosmo) then
+                 rho_mond(ind_cell(i)) = rho_newton(ind_cell(i)) &
                   + (  nux2(i)*gx2(i) - nux1(i)*gx1(i) + &
                        nuy2(i)*gy2(i) - nuy1(i)*gy1(i) + &
                        nuz2(i)*gz2(i) - nuz1(i)*gz1(i) ) *(h_i/boxlen)/FOUR_PI_G
+             else
+                 rho_mond(ind_cell(i)) = rho_Lambda_eff + rho_newton(ind_cell(i)) &
+                  + (  nux2(i)*gx2(i) - nux1(i)*gx1(i) + &
+                       nuy2(i)*gy2(i) - nuy1(i)*gy1(i) + &
+                       nuz2(i)*gz2(i) - nuz1(i)*gz1(i) ) *(h_i/boxlen)/FOUR_PI_G
+               end if
 
         enddo ! i=1,ngrid
 
@@ -1375,10 +1386,17 @@ subroutine compute_pdm_density_at_fine_levels(ilevel,icount)
            call get_nu(nuz2(i), nuz2(i))  ! nu(x) at point B_z
 
            ! Finally: rho_mond = rho + rho_ph
-           rho_mond(ind_cell(i)) = rho_Lambda_eff + rho_newton(ind_cell(i)) + &
+           if (cosmo) then
+               rho_mond(ind_cell(i)) = rho_newton(ind_cell(i)) + &
               ( nux2(i)*gx2(i)-nux1(i)*gx1(i) +       &
                 nuy2(i)*gy2(i)-nuy1(i)*gy1(i) +       &
-                nuz2(i)*gz2(i)-nuz1(i)*gz1(i)  ) * (h_i/boxlen) / FOUR_PI_G           
+                nuz2(i)*gz2(i)-nuz1(i)*gz1(i)  ) * (h_i/boxlen) / FOUR_PI_G
+           else
+               rho_mond(ind_cell(i)) = rho_Lambda_eff + rho_newton(ind_cell(i)) + &
+              ( nux2(i)*gx2(i)-nux1(i)*gx1(i) +       &
+                nuy2(i)*gy2(i)-nuy1(i)*gy1(i) +       &
+                nuz2(i)*gz2(i)-nuz1(i)*gz1(i)  ) * (h_i/boxlen) / FOUR_PI_G
+            end if
         enddo ! i=1,ngrid
      enddo ! child=1,8
   end do ! loop over myid grids by vector sweeps
