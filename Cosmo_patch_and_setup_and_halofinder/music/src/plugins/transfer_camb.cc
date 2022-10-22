@@ -97,12 +97,12 @@ private:
 
         m_tab_k.push_back(log10(k));
 
-        m_tab_Tk_tot.push_back(Tktot);
-        m_tab_Tk_baryon.push_back(Tkb);
-        m_tab_Tk_cdm.push_back(Tkc);
-        m_tab_Tvk_tot.push_back(Tkvtot);
-        m_tab_Tvk_baryon.push_back(Tkvb);
-        m_tab_Tvk_cdm.push_back(Tkvc);
+        m_tab_Tk_tot.push_back(abs(Tktot));
+        m_tab_Tk_baryon.push_back(abs(Tkb));
+        m_tab_Tk_cdm.push_back(abs(Tkc));
+        m_tab_Tvk_tot.push_back(abs(Tkvtot));
+        m_tab_Tvk_baryon.push_back(abs(Tkvb));
+        m_tab_Tvk_cdm.push_back(abs(Tkvc));
 
         ++m_nlines;
 
