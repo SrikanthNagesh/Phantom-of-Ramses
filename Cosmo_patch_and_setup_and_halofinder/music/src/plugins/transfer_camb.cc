@@ -68,7 +68,7 @@ private:
 
         std::stringstream ss(line);
 
-        double k, Tkc, Tkb, Tktot, Tkvtot, Tkvc, Tkvb, dummy;
+        double k, Tkc, Tkb, Tktot, Tkvtot, Tkvc, Tkvb, dummy; 
 
         ss >> k;
         ss >> Tkc;   // cdm
@@ -112,15 +112,68 @@ private:
           m_kmax = k;
       }
 
+      //IB 21Nov2022
+      double u_Tktot, u_Tkb, u_Tkc, u_Tkvtot, u_Tkvb, u_Tkvc, dummy;
+      u_Tktot = tiny;
+      u_Tkb = tiny;
+      u_Tkc = tiny;
+      u_Tkvtot = tiny;
+      u_Tkvb = tiny;
+      u_Tkvc = tiny;
+      
+      for (size_t i = m_nlines - 5; i < m_nlines; ++i) {
+        if (m_tab_Tk_tot[i] > u_Tktot) u_Tktot = m_tab_Tk_tot[i];
+        if (m_tab_Tk_baryon[i] > u_Tkb) u_Tkb = m_tab_Tk_baryon[i];
+        if (m_tab_Tk_cdm[i] > u_Tkc) u_Tkc = m_tab_Tk_cdm[i];
+        if (m_tab_Tvk_tot[i] > u_Tkvtot) u_Tkvtot = m_tab_Tvk_tot[i];
+        if (m_tab_Tvk_baryon[i] > u_Tkvb) u_Tkvb = m_tab_Tvk_baryon[i];
+        if (m_tab_Tvk_cdm[i] > u_Tkvc) u_Tkvc = m_tab_Tvk_cdm[i];
+      }
+      
+    //NS 21Nov2022
+      std::cout << "u_Tktot = " << u_Tktot <<"\n";
+      std::cout << "u_Tkb = " << u_Tkb <<"\n";
+      std::cout << "u_Tkc = " << u_Tkc <<"\n";
+      std::cout << "u_Tkvtot = " << u_Tkvtot <<"\n";
+      std::cout << "u_Tkvb = " << u_Tkvb <<"\n";
+      std::cout << "u_Tkvc = " << u_Tkvc <<"\n";
+      
+     //NS 21Nov2022 
+    //Need to add this to all elements in each array in quadrature.
+     
       for (size_t i = 0; i < m_tab_k.size(); ++i) {
-        m_tab_Tk_tot[i] = log10(m_tab_Tk_tot[i]);
-        m_tab_Tk_cdm[i] = log10(m_tab_Tk_cdm[i]);
-        m_tab_Tvk_cdm[i] = log10(m_tab_Tvk_cdm[i]);
-        m_tab_Tvk_tot[i] = log10(m_tab_Tvk_tot[i]);
+        dummy = m_tab_Tk_tot[i];
+        dummy = dummy*dummy + 0.01*u_Tktot*u_Tktot;
+        m_tab_Tk_tot[i] = 0.5*log10(dummy);
+        
+       // if (i<2) std::cout << "u_Tktot = " << u_Tktot <<"\n";
+        //if (i<2) std::cout << "u_Tkb = " << u_Tkb <<"\n";
+        //if (i<2) std::cout << "u_Tkc = " << u_Tkc <<"\n";
+        //if (i<2) std::cout << "u_Tkvtot = " << u_Tkvtot <<"\n";
+        //if (i<2) std::cout << "u_Tkvb = " << u_Tkvb <<"\n";
+        //if (i<2) std::cout << "u_Tkvc = " << u_Tkvc <<"\n";
+        
+        dummy = m_tab_Tk_cdm[i]; 
+        dummy = dummy*dummy+ 0.01*u_Tkc*u_Tkc;
+        m_tab_Tk_cdm[i] = 0.5*log10(dummy);
+        
+        dummy = m_tab_Tvk_cdm[i];
+        dummy = dummy*dummy+ 0.01*u_Tkvc*u_Tkvc;
+        m_tab_Tvk_cdm[i] = 0.5*log10(dummy);
+        
+        dummy = m_tab_Tvk_tot[i];
+        dummy = dummy*dummy+0.01*u_Tkvtot*u_Tkvtot;
+        m_tab_Tvk_tot[i] =0.5*log10(dummy);
 
         if (!m_linbaryoninterp) {
-          m_tab_Tk_baryon[i] = log10(m_tab_Tk_baryon[i]);
-          m_tab_Tvk_baryon[i] = log10(m_tab_Tvk_baryon[i]);
+            
+          dummy =  m_tab_Tk_baryon[i];
+          dummy = dummy*dummy+0.01*u_Tkb*u_Tkb;
+          m_tab_Tk_baryon[i] = 0.5*log10(dummy); 
+          
+          dummy = m_tab_Tvk_baryon[i];
+          dummy = dummy*dummy+0.01*u_Tkvb*u_Tkvb;
+          m_tab_Tvk_baryon[i] = 0.5*log10(dummy);
         }
       }
 
