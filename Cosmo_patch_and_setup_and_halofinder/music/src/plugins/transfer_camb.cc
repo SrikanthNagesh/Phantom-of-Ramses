@@ -146,13 +146,6 @@ private:
         dummy = dummy*dummy + 0.01*u_Tktot*u_Tktot;
         m_tab_Tk_tot[i] = 0.5*log10(dummy);
         
-       // if (i<2) std::cout << "u_Tktot = " << u_Tktot <<"\n";
-        //if (i<2) std::cout << "u_Tkb = " << u_Tkb <<"\n";
-        //if (i<2) std::cout << "u_Tkc = " << u_Tkc <<"\n";
-        //if (i<2) std::cout << "u_Tkvtot = " << u_Tkvtot <<"\n";
-        //if (i<2) std::cout << "u_Tkvb = " << u_Tkvb <<"\n";
-        //if (i<2) std::cout << "u_Tkvc = " << u_Tkvc <<"\n";
-        
         dummy = m_tab_Tk_cdm[i]; 
         dummy = dummy*dummy+ 0.01*u_Tkc*u_Tkc;
         m_tab_Tk_cdm[i] = 0.5*log10(dummy);
