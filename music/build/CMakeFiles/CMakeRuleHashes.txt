@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+4fe66ea2a36fd511cb507d20fc17a866 version.cc
