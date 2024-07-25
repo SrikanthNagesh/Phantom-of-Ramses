@@ -118,13 +118,13 @@
 #define Galaxy_name_multiple    "Milky_Way"
 
 // Global variables for the GSL random number environment.
-const gsl_rng_type *T;
-gsl_rng **r;
-gsl_integration_workspace **w;
+extern const gsl_rng_type *T;
+extern gsl_rng **r;
+extern gsl_integration_workspace **w;
 
 // Clock timer
-clock_t clock_start,clock_end;
-double cpu_time;
+extern clock_t clock_start,clock_end;
+extern double cpu_time;
 
 // This is a type definition of a galaxy. The thought here is to create galaxies
 // as objects and, hopefully, make the code extremely clean. It is essentially a
@@ -523,7 +523,9 @@ struct io_header_1 {
     unsigned int npartTotalHighWord[6];           /*!< High word of the total number of particles of each type */
     int flag_entropy_instead_u;                   /*!< flags that IC-file contains entropy instead of u */
     char fill[60];
-} header1;
+} ;
+
+extern struct io_header_1 header1;
 
 //Gadget2-style particle data structure.
 struct particle_data {
@@ -539,7 +541,9 @@ struct particle_data {
     float Metal;
     float Age;
     float Hsml;
-} *P;
+} ;
+
+extern struct particle_data *P;
 
 // Global variables such as the parameters of the Keplerian system, or the number of galaxies to generate.
 struct GlobalVars {
@@ -607,7 +611,9 @@ struct GlobalVars {
     double UnitMass;
     double UnitVelocity;
     double UnitLength;
-} AllVars;
+} ;
+
+extern struct GlobalVars AllVars;
 
 // ------------------------------------------
 // These are the function prototypes for DICE.
