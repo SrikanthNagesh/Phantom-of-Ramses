@@ -41,6 +41,20 @@
 // Include the DICE header
 #include "dice.h"
 
+clock_t clock_start,clock_end;
+
+const gsl_rng_type *T;
+gsl_rng **r;
+gsl_integration_workspace **w;
+
+double cpu_time;
+
+struct GlobalVars AllVars;
+
+struct particle_data *P;
+
+struct io_header_1 header1;
+
 // The All-Powerful & All-Mighty Main!
 int main (int argc, char **argv) {
 
@@ -64,6 +78,7 @@ int main (int argc, char **argv) {
 
     write_dice_version();
     printf("///// Written by Valentin Perret [University of Zurich]\n");
+    puts("MOND patch by Roy Truelove, assisted by Indranil Banik, Graeme Candlish and Ingo Thies.");
     printf("/////\n");
     printf("/////\t--------------------------------------------------\n");
     // Looking for the galaxy parameter file
@@ -336,7 +351,7 @@ int main (int argc, char **argv) {
     // Stop the clock and print execution time
     clock_end = clock();
     cpu_time = ((double)(clock_end-clock_start))/CLOCKS_PER_SEC;
-    printf("/////\tDisk template successfully created in [%d seconds]\n",(int)ceil(cpu_time));
+    printf("/////\tDisk template successfully created in %d seconds.\n",(int)ceil(cpu_time));
     printf("/////\t--------------------------------------------------\n");
     return 0;
 }
