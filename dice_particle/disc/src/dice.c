@@ -41,6 +41,20 @@
 // Include the DICE header
 #include "dice.h"
 
+clock_t clock_start,clock_end;
+
+const gsl_rng_type *T;
+gsl_rng **r;
+gsl_integration_workspace **w;
+
+double cpu_time;
+
+struct GlobalVars AllVars;
+
+struct particle_data *P;
+
+struct io_header_1 header1;
+
 // The All-Powerful & All-Mighty Main!
 int main (int argc, char **argv) {
 
