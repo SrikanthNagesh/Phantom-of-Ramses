@@ -103,8 +103,8 @@
 #define mond_a0                 3702.8 //mond_a0_cgs(=1.2e-8)*unit_length/(unit_velocity*unit_velocity) //mond_a0_cgs/(unit_velocity*unit_velocity)//DO NOT DO: mond_a0_cgs*unit_length/(unit_velocity*unit_velocity)
 #define mond_forces             1 //FOR LONG EXPRESSIONS, ALWAYS PUT BRACKETS AROUND IT AS EXPRESSION ON RIGHT LITERALLY SUBSTITUTED FOR THAT ON LEFT.
 #define alpha_IB                3.0 //Used to adjust radial mass (and thus probability) distribution of particles.
-#define r_outer_limit_comp1     81. //101.0
-#define r_outer_limit_comp2     26. //43.0
+#define r_outer_limit_comp1     101. //101.0
+#define r_outer_limit_comp2     43. //43.0
 #define r_outer_limit_comp3     43.
 #define r_outer_limit_comp4     43.
 #define r_outer_limit_comp5     43.
@@ -113,19 +113,18 @@
 #define r_outer_limit_comp8     43.
 #define r_outer_limit_comp9     43.
 #define r_outer_limit_comp10    43.
-#define z_threshold_safety      2.0 //Used to adjust MOND nu function near the disk mid-plane.
-#define tanh_2                  0.9640275801
+#define tanh_2                  0.9640275801 //Used to adjust MOND nu function near the disk mid-plane. Can use e.g. tanh_2 = tanh(3) instead.
 #define Galaxy_name_single      "Andromeda"
 #define Galaxy_name_multiple    "Milky_Way"
 
 // Global variables for the GSL random number environment.
-const gsl_rng_type *T;
-gsl_rng **r;
-gsl_integration_workspace **w;
+extern const gsl_rng_type *T;
+extern gsl_rng **r;
+extern gsl_integration_workspace **w;
 
 // Clock timer
-clock_t clock_start,clock_end;
-double cpu_time;
+extern clock_t clock_start,clock_end;
+extern double cpu_time;
 
 // This is a type definition of a galaxy. The thought here is to create galaxies
 // as objects and, hopefully, make the code extremely clean. It is essentially a
@@ -524,7 +523,9 @@ struct io_header_1 {
     unsigned int npartTotalHighWord[6];           /*!< High word of the total number of particles of each type */
     int flag_entropy_instead_u;                   /*!< flags that IC-file contains entropy instead of u */
     char fill[60];
-} header1;
+} ;
+
+extern struct io_header_1 header1;
 
 //Gadget2-style particle data structure.
 struct particle_data {
@@ -540,7 +541,9 @@ struct particle_data {
     float Metal;
     float Age;
     float Hsml;
-} *P;
+} ;
+
+extern struct particle_data *P;
 
 // Global variables such as the parameters of the Keplerian system, or the number of galaxies to generate.
 struct GlobalVars {
@@ -608,7 +611,9 @@ struct GlobalVars {
     double UnitMass;
     double UnitVelocity;
     double UnitLength;
-} AllVars;
+} ;
+
+extern struct GlobalVars AllVars;
 
 // ------------------------------------------
 // These are the function prototypes for DICE.
@@ -664,7 +669,6 @@ double surface_density_func(galaxy *, double, double, int, int);
 double surface_density_func_IB(galaxy *, double); //Function added by IB.
 double surface_density_func_IB_stars(galaxy *, double); //Function added by IB.
 double enclosed_gNz_func(galaxy *, double,  double, double); //Function added by IB.
-double enclosed_gNz_func_stars(galaxy *, double,  double); //Function added by IB.
 
 static double integrand_density_func(double, void *);
 double cumulative_mass_func(galaxy *, double, int);
