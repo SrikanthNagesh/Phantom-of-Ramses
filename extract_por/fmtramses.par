@@ -1,5 +1,5 @@
-'../Simulation_output_folder/'	Relative path to folder containing the RAMSES simulation output
-45		 		Output No. (negative for all up to there, e.g. '-100' means all from 1 to 100)
+''	Relative path to folder containing the RAMSES simulation output
+-20		 		Output No. (negative for all up to there, e.g. '-100' means all from 1 to 100)
 0				Number of CPU threads used for the RAMSES simulation (0 means this will automatically be detected)
 -1				Update mode (-1:overwrite old, 0:skip existing files, 1:continue and renumber (best avoid))
 0	1			COM reset (0:none, 1:pos, 2:vel, 3:both, negative:same, first run only), boxlen-reset
@@ -8,7 +8,7 @@
 1	-1.			skip static parts for output (i.e. if v=(/0.,0.,0./)), m threshold (skips above if positive)
 1.				scale xyz
 65.59266			scale uvw (system v to km/s; 65.59266 10^9 Msun, kpc, 2.0738918e-3 for Msun, kpc)
-1.e9				scale m
+1.0				scale m
 1.393868e-10	-14.90704	scale accelerations, scale birth time (<=0 for off)
 .false.				whether accelerations input block exits
 0.	0.	0.		rotate (degrees zxz)
