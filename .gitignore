@@ -2,3 +2,5 @@ output_*/
 *.o
 *.mod
 *.log
+*.x
+extract_por/*.dat
